@@ -31,7 +31,18 @@ button{border:0;border-radius:9px;background:var(--blue);color:white;padding:10p
 </div><div class="card" style="margin-top:14px"><h3>প্রথম ধাপ: দোকানের অ্যাকাউন্ট তৈরি</h3><p class="muted">নিচের দোকান অ্যাকাউন্ট ট্যাবে গিয়ে ডেমো অ্যাকাউন্ট তৈরি করে দেখুন।</p><button onclick="tab('shops')">অ্যাকাউন্ট তৈরি করুন</button></div>
 </section>
 <section id="shops" class="page">
-<div class="card"><h3>নতুন দোকান অ্যাকাউন্ট (ডেমো)</h3><p class="muted">এটি বর্তমানে ব্রাউজারে ডেমো হিসেবে সংরক্ষণ হবে। লাইভ লগইনের জন্য Supabase সংযোগ করতে হবে।</p>
+<div class="card"><h3>লাইভ অ্যাকাউন্ট — Supabase</h3>
+<p class="muted">ইমেল ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট তৈরি বা লগইন করুন। এরপর আপনার দোকান সংরক্ষণ করুন।</p>
+<div class="field"><label>ইমেল</label><input id="authEmail" type="email" placeholder="আপনার ইমেল"></div>
+<div class="field"><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="authPassword" type="password" placeholder="পাসওয়ার্ড"></div>
+<div class="tabs"><button type="button" onclick="signUpUser()">নতুন অ্যাকাউন্ট</button><button type="button" class="alt" onclick="signInUser()">লগইন</button><button type="button" class="alt" onclick="signOutUser()">লগআউট</button></div>
+<div id="authStatus" class="muted">সংযোগ পরীক্ষা করা হচ্ছে…</div>
+<div class="field"><label>দোকানের নাম</label><input id="liveShopName" placeholder="দোকানের নাম"></div>
+<div class="field"><label>মোবাইল নম্বর</label><input id="liveShopPhone" inputmode="numeric" placeholder="১০ সংখ্যার নম্বর"></div>
+<button type="button" onclick="createLiveShop()">লাইভ দোকান তৈরি করুন</button>
+<div id="liveShopStatus" class="muted" style="margin-top:10px"></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>নতুন দোকান অ্যাকাউন্ট (ডেমো)</h3><p class="muted">এটি বর্তমানে ব্রাউজারে ডেমো হিসেবে সংরক্ষণ হবে। লাইভ লগইনের জন্য Supabase সংযোগ করতে হবে।</p>
 <div class="row"><div class="field"><label>দোকানের নাম</label><input id="shopName" placeholder="যেমন: Khan Online Service"></div><div class="field"><label>মালিকের নাম</label><input id="owner" placeholder="আপনার নাম"></div></div>
 <div class="row"><div class="field"><label>মোবাইল নম্বর</label><input id="phone" inputmode="numeric" placeholder="১০ সংখ্যার নম্বর"></div><div class="field"><label>ইমেল</label><input id="email" type="email" placeholder="name@example.com"></div></div>
 <button onclick="createShop()">ডেমো দোকান তৈরি</button><div id="shopResult" class="muted" style="margin-top:12px"></div></div>
@@ -51,7 +62,14 @@ button{border:0;border-radius:9px;background:var(--blue);color:white;padding:10p
 </section>
 <section id="orders" class="page"><div class="card"><h3>অর্ডার ম্যানেজমেন্ট</h3><p class="muted">অর্ডার তৈরি, ফাইল আপলোড, পেমেন্ট এবং স্ট্যাটাস ট্র্যাকিং পরবর্তী ব্যাকএন্ড ধাপে যুক্ত হবে।</p><div class="notice">ডেমো সংস্করণে কোনো আসল অর্ডার, পেমেন্ট বা ফাইল সার্ভারে পাঠানো হচ্ছে না।</div></div></section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
 <script>
+let supabaseClient = null;
+if (window.supabase && window.SUPABASE_URL && window.SUPABASE_PUBLISHABLE_KEY &&
+    !window.SUPABASE_URL.includes("PASTE_") && !window.SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")) {
+  supabaseClient = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_PUBLISHABLE_KEY);
+}
 function tab(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 function createShop(){let name=document.getElementById('shopName').value.trim(),owner=document.getElementById('owner').value.trim(),phone=document.getElementById('phone').value.trim(),email=document.getElementById('email').value.trim();if(!name||!owner||phone.length!==10){alert('দোকানের নাম, মালিকের নাম এবং ১০ সংখ্যার মোবাইল নম্বর দিন।');return}let shops=JSON.parse(localStorage.getItem('sap_shops')||'[]');shops.push({name,owner,phone,email,created:new Date().toLocaleDateString('bn-IN')});localStorage.setItem('sap_shops',JSON.stringify(shops));renderShops();document.getElementById('shopResult').textContent='ডেমো দোকান তৈরি হয়েছে: '+name}
@@ -61,4 +79,48 @@ function loadImage(input,preview,printTarget,label){input.addEventListener('chan
 loadImage(document.getElementById('front'),document.getElementById('frontPreview'),document.getElementById('printFront'),'Front side');
 loadImage(document.getElementById('back'),document.getElementById('backPreview'),document.getElementById('printBack'),'Back side');
 renderShops();
+async function refreshAuthStatus(){
+ const el=document.getElementById('authStatus');
+ if(!supabaseClient){el.textContent='Supabase config পাওয়া যায়নি। supabase-config.js পরীক্ষা করুন।';return;}
+ const {data,error}=await supabaseClient.auth.getSession();
+ el.textContent=error?'সংযোগ সমস্যা: '+error.message:(data.session?'লগইন করা আছে: '+data.session.user.email:'এখনও লগইন করা হয়নি।');
+}
+async function signUpUser(){
+ if(!supabaseClient){alert('Supabase config সেট করা হয়নি।');return;}
+ const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
+ if(!email||password.length<6){alert('সঠিক ইমেল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।');return;}
+ const {data,error}=await supabaseClient.auth.signUp({email,password});
+ document.getElementById('liveShopStatus').textContent=error?error.message:(data.session?'অ্যাকাউন্ট তৈরি হয়েছে।':'অ্যাকাউন্ট তৈরি হয়েছে। ইমেল যাচাই করে তারপর লগইন করুন।');
+ await refreshAuthStatus();
+}
+async function signInUser(){
+ if(!supabaseClient){alert('Supabase config সেট করা হয়নি।');return;}
+ const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
+ const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+ document.getElementById('liveShopStatus').textContent=error?error.message:'লগইন সফল।';
+ await refreshAuthStatus();
+}
+async function signOutUser(){
+ if(!supabaseClient)return;
+ const {error}=await supabaseClient.auth.signOut();
+ document.getElementById('liveShopStatus').textContent=error?error.message:'লগআউট হয়েছে।';
+ await refreshAuthStatus();
+}
+async function createLiveShop(){
+ if(!supabaseClient){alert('Supabase config সেট করা হয়নি।');return;}
+ const shop_name=document.getElementById('liveShopName').value.trim();
+ const phone=document.getElementById('liveShopPhone').value.trim();
+ if(!shop_name){alert('দোকানের নাম লিখুন।');return;}
+ const {data:sessionData}=await supabaseClient.auth.getSession();
+ if(!sessionData.session){alert('আগে লগইন করুন।');return;}
+ const {data,error}=await supabaseClient.rpc('create_shop_for_current_user',{p_shop_name:shop_name,p_phone:phone||null,p_address:null});
+ document.getElementById('liveShopStatus').textContent=error?'দোকান তৈরি হয়নি: '+error.message:'দোকান সফলভাবে সংরক্ষিত হয়েছে। Shop ID: '+data;
+}
+if(supabaseClient){
+ supabaseClient.auth.onAuthStateChange(()=>refreshAuthStatus());
+ refreshAuthStatus();
+}else{
+ const authEl=document.getElementById('authStatus');
+ if(authEl)authEl.textContent='Supabase config পাওয়া যায়নি। URL ও Publishable Key বসানো আছে কি না দেখুন।';
+}
 </script></body></html>
