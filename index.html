@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scan And Print</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap');
+:root{--nav:#13213d;--blue:#2864e8;--bg:#f4f6fa;--line:#e4e9f1;--muted:#68758a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:'Noto Sans Bengali',sans-serif;color:#172033}
+header{background:white;border-bottom:1px solid var(--line);padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;font-size:20px}.brand span{color:var(--blue)}.wrap{max-width:1100px;margin:28px auto;padding:0 16px}
+.hero{background:var(--nav);color:white;border-radius:18px;padding:28px;margin-bottom:20px}.hero h1{margin:0 0 8px;font-size:26px}.hero p{color:#d0d9e8;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.card h3{margin:0 0 8px;font-size:16px}.muted{color:var(--muted);font-size:13px}
+button{border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 15px;font:inherit;cursor:pointer}button.alt{background:#eaf0ff;color:#2455bd}input,select{font:inherit;padding:10px;border:1px solid #d7deea;border-radius:8px;width:100%;background:#fff}.field{margin:12px 0}.field label{display:block;font-size:13px;margin-bottom:6px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tabs button{background:#e8edf5;color:#29364d}.tabs button.active{background:var(--blue);color:white}.page{display:none}.page.active{display:block}.preview{background:#f2f4f8;border:1px dashed #bdc8d8;border-radius:10px;padding:10px;min-height:130px;display:grid;place-items:center;margin-top:8px}.preview img{max-width:100%;max-height:180px;object-fit:contain}.a4{width:210mm;min-height:297mm;background:white;margin:16px auto;padding:18mm;display:flex;flex-direction:column;align-items:center;gap:12mm;box-shadow:0 2px 16px #0002}.a4 img{max-width:100%;max-height:115mm;object-fit:contain}.a4 .placeholder{width:100%;height:105mm;border:1px dashed #aaa;display:grid;place-items:center;color:#777}
+.notice{background:#fff8e7;border:1px solid #f1dfb4;padding:12px;border-radius:10px;font-size:12px;color:#775414;margin:12px 0}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}.hero h1{font-size:22px}.a4{width:100%;min-height:0;padding:8mm;gap:8mm}.a4 img{max-height:38vh}}
+@media print{body{background:white}.no-print,header,.hero,.tabs,.notice{display:none!important}.wrap{margin:0;padding:0}.a4{margin:0;box-shadow:none;width:210mm;height:297mm;min-height:297mm;padding:15mm;page-break-after:always}.a4 img{max-height:120mm}}
+</style></head>
+<body>
+<header><div class="brand">▣ <span>Scan And Print</span></div><div class="muted">বাংলা ডিজিটাল প্রিন্টিং প্ল্যাটফর্ম</div></header>
+<main class="wrap">
+<section class="hero"><h1>আপনার প্রিন্টিং দোকান, এখন ডিজিটাল</h1><p>অর্ডার, ডকুমেন্ট, প্রিন্ট ও দোকানের হিসাব—এক জায়গায়।</p></section>
+<div class="tabs no-print">
+<button class="active" data-tab="home">ড্যাশবোর্ড</button><button data-tab="shops">দোকান অ্যাকাউন্ট</button><button data-tab="doc">ডকুমেন্ট ফ্রন্ট + ব্যাক</button><button data-tab="orders">অর্ডার</button>
+</div>
+<section id="home" class="page active">
+<div class="grid">
+<div class="card"><h3>🏪 মাল্টি-শপ</h3><p class="muted">প্রত্যেক দোকানের আলাদা অ্যাকাউন্ট ও তথ্য।</p></div>
+<div class="card"><h3>📄 স্মার্ট ডকুমেন্ট প্রিন্ট</h3><p class="muted">Front ও Back এক A4 পাতায় সাজান।</p></div>
+<div class="card"><h3>📦 অর্ডার ম্যানেজমেন্ট</h3><p class="muted">নতুন, প্রিন্টিং, প্রস্তুত ও ডেলিভারি স্ট্যাটাস।</p></div>
+</div><div class="card" style="margin-top:14px"><h3>প্রথম ধাপ: দোকানের অ্যাকাউন্ট তৈরি</h3><p class="muted">নিচের দোকান অ্যাকাউন্ট ট্যাবে গিয়ে ডেমো অ্যাকাউন্ট তৈরি করে দেখুন।</p><button onclick="tab('shops')">অ্যাকাউন্ট তৈরি করুন</button></div>
+</section>
+<section id="shops" class="page">
+<div class="card"><h3>নতুন দোকান অ্যাকাউন্ট (ডেমো)</h3><p class="muted">এটি বর্তমানে ব্রাউজারে ডেমো হিসেবে সংরক্ষণ হবে। লাইভ লগইনের জন্য Supabase সংযোগ করতে হবে।</p>
+<div class="row"><div class="field"><label>দোকানের নাম</label><input id="shopName" placeholder="যেমন: Khan Online Service"></div><div class="field"><label>মালিকের নাম</label><input id="owner" placeholder="আপনার নাম"></div></div>
+<div class="row"><div class="field"><label>মোবাইল নম্বর</label><input id="phone" inputmode="numeric" placeholder="১০ সংখ্যার নম্বর"></div><div class="field"><label>ইমেল</label><input id="email" type="email" placeholder="name@example.com"></div></div>
+<button onclick="createShop()">ডেমো দোকান তৈরি</button><div id="shopResult" class="muted" style="margin-top:12px"></div></div>
+<div class="card" style="margin-top:14px"><h3>এই ব্রাউজারে তৈরি দোকান</h3><div id="shopList" class="muted">এখনও কোনো দোকান তৈরি হয়নি।</div></div>
+</section>
+<section id="doc" class="page">
+<div class="card"><h3>ডকুমেন্টের Front + Back এক A4 পেজে</h3><p class="muted">দুই পাশের ছবি আপলোড করুন। প্রিভিউ দেখে A4 কাগজে প্রিন্ট করুন।</p>
+<div class="row">
+<div class="field"><label>সামনের দিক (Front)</label><input type="file" id="front" accept="image/*"><div class="preview" id="frontPreview">সামনের ছবি এখানে দেখা যাবে</div></div>
+<div class="field"><label>পেছনের দিক (Back)</label><input type="file" id="back" accept="image/*"><div class="preview" id="backPreview">পেছনের ছবি এখানে দেখা যাবে</div></div>
+</div>
+<div class="row"><div class="field"><label>পেপার সাইজ</label><select id="paper"><option>A4</option><option>Legal</option><option>A3</option></select></div><div class="field"><label>প্রিন্ট কালার</label><select><option>সাদা-কালো</option><option>রঙিন</option></select></div></div>
+<div class="notice">গুরুত্বপূর্ণ: এই প্রাথমিক সংস্করণে ছবি আপলোড ও এক পাতায় সাজিয়ে প্রিন্ট করা যাবে। স্বয়ংক্রিয় Edge Detection / Auto Crop, পার্সপেক্টিভ কারেকশন এবং লাইভ PDF ডাউনলোড পরবর্তী ডেভেলপমেন্ট ধাপ। প্রিন্টের আগে কাগজের মাপ ও স্কেল যাচাই করুন।</div>
+<button onclick="window.print()">A4 / Legal প্রিন্ট করুন</button>
+</div>
+<div class="a4" id="printSheet"><div id="printFront" class="placeholder">FRONT — সামনের ছবি</div><div id="printBack" class="placeholder">BACK — পেছনের ছবি</div></div>
+</section>
+<section id="orders" class="page"><div class="card"><h3>অর্ডার ম্যানেজমেন্ট</h3><p class="muted">অর্ডার তৈরি, ফাইল আপলোড, পেমেন্ট এবং স্ট্যাটাস ট্র্যাকিং পরবর্তী ব্যাকএন্ড ধাপে যুক্ত হবে।</p><div class="notice">ডেমো সংস্করণে কোনো আসল অর্ডার, পেমেন্ট বা ফাইল সার্ভারে পাঠানো হচ্ছে না।</div></div></section>
+</main>
+<script>
+function tab(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function createShop(){let name=document.getElementById('shopName').value.trim(),owner=document.getElementById('owner').value.trim(),phone=document.getElementById('phone').value.trim(),email=document.getElementById('email').value.trim();if(!name||!owner||phone.length!==10){alert('দোকানের নাম, মালিকের নাম এবং ১০ সংখ্যার মোবাইল নম্বর দিন।');return}let shops=JSON.parse(localStorage.getItem('sap_shops')||'[]');shops.push({name,owner,phone,email,created:new Date().toLocaleDateString('bn-IN')});localStorage.setItem('sap_shops',JSON.stringify(shops));renderShops();document.getElementById('shopResult').textContent='ডেমো দোকান তৈরি হয়েছে: '+name}
+function renderShops(){let shops=JSON.parse(localStorage.getItem('sap_shops')||'[]');document.getElementById('shopList').innerHTML=shops.length?shops.map(s=>'<p>🏪 <b>'+escapeHtml(s.name)+'</b> — '+escapeHtml(s.owner)+' · '+escapeHtml(s.phone)+'</p>').join(''):'এখনও কোনো দোকান তৈরি হয়নি।'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function loadImage(input,preview,printTarget,label){input.addEventListener('change',()=>{let f=input.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('শুধু ছবি ফাইল নির্বাচন করুন।');return}let url=URL.createObjectURL(f);preview.innerHTML='<img alt="'+label+'" src="'+url+'">';printTarget.innerHTML='<img alt="'+label+'" src="'+url+'">'})}
+loadImage(document.getElementById('front'),document.getElementById('frontPreview'),document.getElementById('printFront'),'Front side');
+loadImage(document.getElementById('back'),document.getElementById('backPreview'),document.getElementById('printBack'),'Back side');
+renderShops();
+</script></body></html>
